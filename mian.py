@@ -25,7 +25,7 @@ R_sinc = np.sqrt(X_sinc**2 + Y_sinc**2)
 Z_sinc = np.zeros_like(R_sinc)
 Z_sinc[R_sinc == 0] = 1.0
 nonzero_indices = (R_sinc != 0)
-Z_sinc[nonzero_indices] = np.sin(R_sinc[nonzero_indices] / 2) / (R_sinc[nonzero_indices] / 2)
+Z_sinc[nonzero_indices] = np.sin(R_sinc[nonzero_indices]) / (R_sinc[nonzero_indices])
 
 # Two dummy variables
 dummy1_sinc = np.random.uniform(1, 2, size=Z_sinc.size)
