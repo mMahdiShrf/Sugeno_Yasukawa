@@ -1,11 +1,14 @@
+import os
 import numpy as np
 import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D  # Even if unused directly, ensures 3D plots work
+from mpl_toolkits.mplot3d import Axes3D  # ensures 3D plotting works
+
+# Create the output directory if it doesn't exist
+os.makedirs("dataset", exist_ok=True)
 
 ###############################################################################
 #                                COMMON SETTINGS
 ###############################################################################
-
 num_points = 16
 x_vals = np.linspace(-10, 10, num_points)
 y_vals = np.linspace(-10, 10, num_points)
@@ -13,13 +16,12 @@ y_vals = np.linspace(-10, 10, num_points)
 ###############################################################################
 #                         1) SINC DATASET (HALVED FREQUENCY)
 ###############################################################################
-# Create meshgrid
 X_sinc, Y_sinc = np.meshgrid(x_vals, y_vals)
 
 # Distance from origin
 R_sinc = np.sqrt(X_sinc**2 + Y_sinc**2)
 
-# Halved-frequency sinc: Z = sin(R/2) / (R/2)  (handle R=0 case)
+# Halved-frequency sinc: Z = sin(R/2) / (R/2), handling R=0
 Z_sinc = np.zeros_like(R_sinc)
 Z_sinc[R_sinc == 0] = 1.0
 nonzero_indices = (R_sinc != 0)
@@ -29,12 +31,12 @@ Z_sinc[nonzero_indices] = np.sin(R_sinc[nonzero_indices] / 2) / (R_sinc[nonzero_
 dummy1_sinc = np.random.uniform(1, 2, size=Z_sinc.size)
 dummy2_sinc = np.random.uniform(5, 10, size=Z_sinc.size)
 
-# Flatten
+# Flatten into shape (256,)
 x_sinc_flat = X_sinc.ravel()
 y_sinc_flat = Y_sinc.ravel()
 z_sinc_flat = Z_sinc.ravel()
 
-# Combine into a dataset of shape (256, 5): [x, y, dummy1, dummy2, z]
+# Combine into (256, 5): [x, y, dummy1, dummy2, z]
 dataset_sinc = np.column_stack((x_sinc_flat, y_sinc_flat, dummy1_sinc, dummy2_sinc, z_sinc_flat))
 
 # Plot the SINC dataset
@@ -48,9 +50,13 @@ ax1.set_zlabel('Z')
 fig1.colorbar(surf_sinc, ax=ax1, shrink=0.5, aspect=10)
 plt.show()
 
-# Save to CSV
+# Print dataset shape only
+print("======== FIRST DATASET: SINC (HALVED FREQUENCY) ========")
+print(f"dataset_sinc shape: {dataset_sinc.shape}")
+
+# Save to CSV in "dataset" folder
 np.savetxt(
-    "dataset\sinc_halved_freq_dataset.csv",
+    "dataset/sinc_halved_freq_dataset.csv",
     dataset_sinc,
     delimiter=",",
     header="x,y,dummy1,dummy2,z",
@@ -88,10 +94,13 @@ ax2.set_zlabel('Z')
 fig2.colorbar(surf_saddle, ax=ax2, shrink=0.5, aspect=10)
 plt.show()
 
+# Print dataset shape only
+print("======== SECOND DATASET: SADDLE FUNCTION ========")
+print(f"dataset_saddle shape: {dataset_saddle.shape}")
 
-# Save to CSV
+# Save to CSV in "dataset" folder
 np.savetxt(
-    "dataset\saddle_dataset.csv",
+    "dataset/saddle_dataset.csv",
     dataset_saddle,
     delimiter=",",
     header="x,y,dummy1,dummy2,z",
@@ -99,7 +108,7 @@ np.savetxt(
 )
 
 ###############################################################################
-#         3) COS(X/5)*SIN(Y/5) DATASET
+#              3) COS(X/5)*SIN(Y/5) DATASET
 ###############################################################################
 X_cos_sin, Y_cos_sin = np.meshgrid(x_vals, y_vals)
 
@@ -135,10 +144,13 @@ ax3.set_zlabel('Z')
 fig3.colorbar(surf_cos_sin, ax=ax3, shrink=0.5, aspect=10)
 plt.show()
 
+# Print dataset shape only
+print("======== THIRD DATASET: cos(x/5)*sin(y/5) ========")
+print(f"dataset_cos_sin shape: {dataset_cos_sin.shape}")
 
-# Save to CSV
+# Save to CSV in "dataset" folder
 np.savetxt(
-    "dataset\cos_sin_dataset.csv",
+    "dataset/cos_sin_dataset.csv",
     dataset_cos_sin,
     delimiter=",",
     header="x,y,dummy1,dummy2,z",
